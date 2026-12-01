@@ -32,9 +32,9 @@ Volumes par défaut : environ 20 800 lignes de contacts (dont des doublons), 12 
 
 ## Méthode et livrables
 
-- [ ] **1. Génération des données** : script Python reproductible
-- [ ] **2. Nettoyage et qualité** : doublons, adresses invalides, valeurs manquantes, formats, score de qualité de la base
-- [ ] **3. Analyse en SQL** : indicateurs par segment et par campagne (ouverture, clic, rebond, désabonnement)
+- [X] **1. Génération des données** : script Python reproductible
+- [X] **2. Nettoyage et qualité** : doublons, adresses invalides, valeurs manquantes, formats, score de qualité de la base
+- [X] **3. Analyse en SQL** : indicateurs par segment et par campagne (ouverture, clic, rebond, désabonnement)
 - [ ] **4. Segmentation** : score d’engagement ou segmentation RFM, avec interprétation métier
 - [ ] **5. Modélisation** : prédiction du clic ou du désabonnement, avec validation croisée et métriques adaptées
 - [ ] **6. Tableau de bord et recommandations** : restitution visuelle et 3 à 4 actions concrètes
@@ -77,7 +77,18 @@ python generer_donnees_emailing.py --sortie data/raw
 
 ## Résultats
 
-*À compléter à la fin de chaque étape.*
+
+### Audit et nettoyage (Python / Pandas)
+
+- **Base exploitable :** 16 519 contacts exploitables sur 20 800 lignes brutes (82,6 %), avec un score de qualité moyen de 94,8 / 100 après déduplication.
+- **Conformité et nettoyage :** 1 293 contacts sans consentement identifiés (dont 585 ciblés à tort), priorité donnée aux statuts `désabonné` et `rebond` lors de la suppression des doublons, standardisation des pays et des dates, et vérification des adresses par regex.
+
+### Analyse des campagnes (SQL / SQLite)
+- **Acquisition :** le parrainage arrive en tête (32,5 % d'ouverture, 7,4 % de clic, 0,23 % de désabonnement), suivi du site web (27,6 % d'ouverture). L'achat de base dégrade la délivrabilité (92,8 %) pour un taux de clic de 0,5 %.
+- **Personnalisation et envoi :** les objets personnalisés montent jusqu'à 30,4 % d'ouverture. Le jeudi est le meilleur jour d'envoi (25,3 % d'ouverture), alors que le samedi tombe à 14,9 %.
+- **Pression commerciale :** l'engagement reste stable jusqu'à 10 e-mails reçus (entre 23,4 % et 30,2 % d'ouverture), puis baisse à partir du 11e envoi (19,9 %).
+
+
 
 ## Limites
 
@@ -87,4 +98,6 @@ python generer_donnees_emailing.py --sortie data/raw
 ## Auteure
 
 Mariam Banhoro - Master 1 IA, Développement et Data (IPSSI)
+
+
 [Portfolio](https://mariam-banhoro.netlify.app) - [LinkedIn](https://www.linkedin.com/in/mariam-banhoro)
