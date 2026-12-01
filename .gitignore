@@ -180,3 +180,5 @@ cython_debug/
 .cursorignore
 .cursorindexingignore
 data/
+guide_technique_prive.md
+carnet_de_bord_technique_priv_projet_e_mailing.md
