@@ -35,7 +35,7 @@ Volumes par défaut : environ 20 800 lignes de contacts (dont des doublons), 12 
 - [X] **1. Génération des données** : script Python reproductible
 - [X] **2. Nettoyage et qualité** : doublons, adresses invalides, valeurs manquantes, formats, score de qualité de la base
 - [X] **3. Analyse en SQL** : indicateurs par segment et par campagne (ouverture, clic, rebond, désabonnement)
-- [ ] **4. Segmentation** : score d’engagement ou segmentation RFM, avec interprétation métier
+- [X] **4. Segmentation** : score d’engagement ou segmentation RFM, avec interprétation métier
 - [ ] **5. Modélisation** : prédiction du clic ou du désabonnement, avec validation croisée et métriques adaptées
 - [ ] **6. Tableau de bord et recommandations** : restitution visuelle et 3 à 4 actions concrètes
 
@@ -88,7 +88,9 @@ python generer_donnees_emailing.py --sortie data/raw
 - **Personnalisation et envoi :** les objets personnalisés montent jusqu'à 30,4 % d'ouverture. Le jeudi est le meilleur jour d'envoi (25,3 % d'ouverture), alors que le samedi tombe à 14,9 %.
 - **Pression commerciale :** l'engagement reste stable jusqu'à 10 e-mails reçus (entre 23,4 % et 30,2 % d'ouverture), puis baisse à partir du 11e envoi (19,9 %).
 
-
+### Segmentation comportementale R-F-I (Python / Pandas)
+- **Répartition des 16 519 contacts exploitables :** 12,9 % de Champions (2 125 contacts, 4,8 ouvertures et 1,6 clic en moyenne), 22,4 % de Fidèles (3 708 contacts, 2,5 ouvertures mais 0,1 clic), 35,2 % de contacts À réactiver (5 815 contacts inactifs depuis 229 jours en moyenne) et 29,5 % de Dormants (4 871 contacts sans engagement).
+- **Priorités d'action :** lancer une séquence de réactivation sur les 5 815 contacts décrocheurs, renforcer les incitations au clic auprès des Fidèles et alléger la fréquence d'envoi sur les Dormants.
 
 ## Limites
 
