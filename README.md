@@ -36,8 +36,8 @@ Volumes par défaut : environ 20 800 lignes de contacts (dont des doublons), 12 
 - [X] **2. Nettoyage et qualité** : doublons, adresses invalides, valeurs manquantes, formats, score de qualité de la base
 - [X] **3. Analyse en SQL** : indicateurs par segment et par campagne (ouverture, clic, rebond, désabonnement)
 - [X] **4. Segmentation** : score d’engagement ou segmentation RFM, avec interprétation métier
-- [ ] **5. Modélisation** : prédiction du clic ou du désabonnement, avec validation croisée et métriques adaptées
-- [ ] **6. Tableau de bord et recommandations** : restitution visuelle et 3 à 4 actions concrètes
+- [x] **5. Modélisation** : prédiction du clic ou du désabonnement, avec validation croisée et métriques adaptées
+- [x] **6. Tableau de bord et recommandations** : restitution visuelle et 3 à 4 actions concrètes
 
 ## Outils
 
@@ -98,6 +98,17 @@ python generer_donnees_emailing.py --sortie data/raw
 - **Performances :** ROC-AUC de **0,840**, exactitude globale (`accuracy`) de **81 %**, précision de **68 %** sur les cliqueurs (rappel de 42 %, logique au vu du déséquilibre de la base : 24 % de cliqueurs).
 - **Variables les plus influentes :** le parrainage (`+1,01`), le site web (`+0,84`), les salons (`+0,82`) et le nombre d'ouvertures (`+0,59`) tirent la probabilité de clic vers le haut, tandis que le jeu concours (`+0,17`) et le volume d'envois (`+0,002`) pèsent peu et que l'ancienneté depuis la dernière ouverture (`-0,002`) la réduit.
 
+## Recommandations métier
+
+1. **Concentrer l'acquisition sur les canaux rentables :** le parrainage, le site web et les salons génèrent les contacts les plus enclins à cliquer ; limiter les budgets jeux concours qui attirent une audience peu qualifiée.
+2. **Lancer une campagne de réactivation ciblée :** les 5 815 contacts du segment *À réactiver* (35,2 % de la base) représentent le principal levier de croissance à court terme via une séquence de reprise de contact.
+3. **Travailler la conversion des Fidèles :** avec 2,5 ouvertures en moyenne mais seulement 0,1 clic, ce segment lit les messages sans passer à l'action ; tester des appels à l'action (CTA) plus visibles et des offres personnalisées.
+4. **Protéger la délivrabilité face aux Dormants :** réduire la fréquence d'envoi sur les 4 871 contacts *Dormants* (29,5 %) et prévoir une sortie de base après un dernier message de confirmation, car augmenter le volume d'envois n'améliore pas le clic.
+
+## Tableau de bord Tableau Public
+
+- Consulter le tableau de bord interactif : [Audit base contacts e-mailing](https://public.tableau.com/authoring/Auditbasecontactse-mailing/Tableaudebord1#1)
+
 ## Limites
 - Les données sont simulées : les effets observés reflètent des hypothèses posées dans la génération, pas un comportement réel de clients.
 - Le projet démontre une démarche d’analyse (qualité, SQL, segmentation, évaluation d’un modèle), pas des résultats généralisables.
@@ -109,4 +120,4 @@ python generer_donnees_emailing.py --sortie data/raw
 Mariam Banhoro - Master 1 IA, Développement et Data (IPSSI)
 
 
-[Portfolio](https://mariam-banhoro.netlify.app) - [LinkedIn](https://www.linkedin.com/in/mariam-banhoro)
+[Portfolio](https://mariam-banhoro.netlify.app) 
