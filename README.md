@@ -92,10 +92,17 @@ python generer_donnees_emailing.py --sortie data/raw
 - **Répartition des 16 519 contacts exploitables :** 12,9 % de Champions (2 125 contacts, 4,8 ouvertures et 1,6 clic en moyenne), 22,4 % de Fidèles (3 708 contacts, 2,5 ouvertures mais 0,1 clic), 35,2 % de contacts À réactiver (5 815 contacts inactifs depuis 229 jours en moyenne) et 29,5 % de Dormants (4 871 contacts sans engagement).
 - **Priorités d'action :** lancer une séquence de réactivation sur les 5 815 contacts décrocheurs, renforcer les incitations au clic auprès des Fidèles et alléger la fréquence d'envoi sur les Dormants.
 
-## Limites
+### Modélisation prédictive de l'engagement (scikit-learn)
+- **Objectif :** prédire si un contact exploitable va cliquer au moins une fois (`a_clique`) à partir de son historique d'envois, d'ouvertures, de sa récence et de sa source d'acquisition.
+- **Modèle retenu :** régression logistique entraînée sur 80 % de la base exploitable et évaluée sur 20 % (3 304 contacts de test).
+- **Performances :** ROC-AUC de **0,840**, exactitude globale (`accuracy`) de **81 %**, précision de **68 %** sur les cliqueurs (rappel de 42 %, logique au vu du déséquilibre de la base : 24 % de cliqueurs).
+- **Variables les plus influentes :** le parrainage (`+1,01`), le site web (`+0,84`), les salons (`+0,82`) et le nombre d'ouvertures (`+0,59`) tirent la probabilité de clic vers le haut, tandis que le jeu concours (`+0,17`) et le volume d'envois (`+0,002`) pèsent peu et que l'ancienneté depuis la dernière ouverture (`-0,002`) la réduit.
 
+## Limites
 - Les données sont simulées : les effets observés reflètent des hypothèses posées dans la génération, pas un comportement réel de clients.
 - Le projet démontre une démarche d’analyse (qualité, SQL, segmentation, évaluation d’un modèle), pas des résultats généralisables.
+
+
 
 ## Auteure
 
